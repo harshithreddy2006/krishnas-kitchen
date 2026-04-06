@@ -1,0 +1,5 @@
+Warning: Permanently added 'serveo.net' (RSA) to the list of known hosts.
+[32mForwarding HTTP traffic from https://0ba599e5af37df22-103-217-212-27.serveousercontent.com
+[0m[33mTip (1): Create an account to reserve names. Pro removes the warning page: https://console.serveo.net/settings?n=1&src=ssh_nudge&v=A
+client_loop: send disconnect: Connection reset
+[0m

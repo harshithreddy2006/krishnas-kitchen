@@ -1,0 +1,16 @@
+{
+  "name": "krishnas-kitchen",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "postinstall": "cd backend && npm install",
+    "start": "npm run build && cd backend && node server.js"
+  },
+  "devDependencies": {
+    "vite": "^8.0.1"
+  }
+}

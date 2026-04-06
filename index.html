@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Krishna's Kitchen | Authentic Flavors</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <link href="/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar">
+      <div class="nav-container">
+        <a href="#" class="nav-logo">Krishna's Kitchen</a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#menu">Menu</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#location">Visit Us</a>
+          <a href="#" class="open-tracking-btn">Track Order</a>
+        </div>
+        <button class="mobile-menu-btn" aria-label="Toggle Navigation">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay">
+      <div class="mobile-nav-links">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#location">Visit Us</a>
+        <a href="#" class="open-tracking-btn">Track Order</a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-trust-badge">
+          <span>⭐ 4.6 Rating</span>
+          <span class="dot">•</span>
+          <span>Loved by Locals</span>
+          <span class="dot">•</span>
+          <span>Freshly Cooked</span>
+        </div>
+        <h1 class="hero-headline">Authentic Flavors.<br>Homely Comfort.<br>Unforgettable Taste.</h1>
+        <p class="hero-subheadline">Experience freshly prepared meals with rich flavors, generous portions, and a warm dining atmosphere near Vignan University.</p>
+        <div class="hero-cta-group">
+          <a href="#menu" class="btn btn-primary">View Menu</a>
+          <a href="#location" class="btn btn-secondary">Get Directions</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="container section-grid">
+        <div class="about-image">
+          <img src="/ambiance.png" alt="Restaurant Ambiance" />
+        </div>
+        <div class="about-content">
+          <div class="section-badge">Our Story</div>
+          <h2 class="section-title">Comfort food that feels like home.</h2>
+          <p class="section-desc">Krishna's Kitchen is built on a simple idea — serve food that feels like home but tastes like a restaurant experience. Every dish is prepared fresh, using quality ingredients and authentic recipes, creating a perfect balance of comfort and flavor.</p>
+          <ul class="about-highlights">
+            <li>
+              <span class="icon">🌿</span>
+              <div>
+                <strong>Fresh Ingredients</strong>
+                <p>We source the finest local produce daily.</p>
+              </div>
+            </li>
+            <li>
+              <span class="icon">🍲</span>
+              <div>
+                <strong>Authentic Taste</strong>
+                <p>Traditional recipes passed down through generations.</p>
+              </div>
+            </li>
+            <li>
+              <span class="icon">✨</span>
+              <div>
+                <strong>Welcoming Ambiance</strong>
+                <p>A warm space designed for your comfort.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu bg-cream" id="menu">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-badge">Specialties</div>
+          <h2 class="section-title">Our Signature Dishes</h2>
+          <p class="section-desc">Experience our most loved, flavor-packed creations.</p>
+        </div>
+        
+        <div class="menu-grid" id="menu-grid">
+           <!-- Dynamic items loaded here -->
+        </div>
+        <div class="text-center" style="margin-top: 3rem;">
+           <a href="#location" class="btn btn-primary">Visit to Taste</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="trust" id="trust">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon">🧡</div>
+            <h4>Authentic homely taste</h4>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🥦</div>
+            <h4>Freshly prepared meals</h4>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🍽️</div>
+            <h4>Generous portion sizes</h4>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">💰</div>
+            <h4>Affordable pricing</h4>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">⚡</div>
+            <h4>Warm and quick service</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews bg-cream" id="reviews">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-badge">Testimonials</div>
+          <h2 class="section-title">Loved by Locals</h2>
+          <div class="overall-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-text">4.6/5 from happy customers</span>
+          </div>
+        </div>
+        
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Delicious food with authentic homely taste and great quality."</p>
+            <div class="review-author">- Rahul S.</div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Perfect place for tasty meals and a satisfying dining experience."</p>
+            <div class="review-author">- Priya M.</div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Flavorful food, great portions, and a welcoming ambiance."</p>
+            <div class="review-author">- Ankit K.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+      <div class="gallery-grid">
+         <img src="/hero_biryani.png" alt="Biryani Close up" class="gallery-img">
+         <img src="/ambiance.png" alt="Restaurant Interior" class="gallery-img">
+         <img src="/dining.png" alt="Dining Setup" class="gallery-img">
+         <img src="/butter_chicken.png" alt="Food Setup" class="gallery-img">
+      </div>
+    </section>
+
+    <!-- Location & CTA -->
+    <section class="location-cta" id="location">
+      <div class="container section-grid">
+        <div class="location-info">
+          <h2 class="cta-headline">Craving something truly satisfying?</h2>
+          <p class="cta-sub">Visit Krishna's Kitchen today and experience the taste everyone is talking about.</p>
+          
+          <div class="info-block">
+            <strong>📍 Location</strong>
+            <p>Near Vignan University, Vadlamudi,<br>Andhra Pradesh 522213</p>
+          </div>
+          <div class="info-block">
+            <strong>🕒 Hours</strong>
+            <p>Opens at 9:30 AM</p>
+          </div>
+          <div class="info-block">
+            <strong>💰 Price Range</strong>
+            <p>₹200–₹400 per person</p>
+          </div>
+
+          <div class="cta-actions">
+            <a href="https://maps.google.com" target="_blank" class="btn btn-primary">Get Directions</a>
+            <a href="#menu" class="btn btn-outline-light">Menu</a>
+          </div>
+        </div>
+        <div class="map-container">
+          <iframe 
+            src="https://maps.google.com/maps?q=Vignan%20University,%20Vadlamudi,%20Andhra%20Pradesh%20522213&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container text-center">
+        <p>&copy; 2026 Krishna's Kitchen. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-header">
+          <h3>Your Order</h3>
+          <button id="close-cart" class="close-cart">&times;</button>
+        </div>
+        
+        <!-- View 1: Cart Items -->
+        <div id="cart-view-items" class="cart-view" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+          <div id="cart-items" class="cart-items">
+            <!-- Dynamic Cart Items -->
+          </div>
+          <div class="cart-footer">
+            <div class="cart-total">Total: ₹<span id="total-amount">0</span></div>
+            <button id="checkout-proceed-btn" class="btn btn-primary">Proceed to Details</button>
+          </div>
+        </div>
+
+        <!-- View 2: Customer Details -->
+        <div id="cart-view-details" class="cart-view" style="display:none; padding:1.5rem; flex:1; overflow-y:auto;">
+           <h4 style="margin-bottom:1rem; color:var(--co-primary)">Customer Details</h4>
+           <div class="form-group">
+              <label>Name</label>
+              <input type="text" id="cust-name" class="form-control" placeholder="Jane Doe">
+           </div>
+           <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="cust-phone" class="form-control" placeholder="9876543210">
+           </div>
+           <div class="form-group">
+              <label>Order Type</label>
+              <select id="order-type" class="form-control">
+                <option value="pickup">Pick-up (Restaurant)</option>
+                <option value="delivery">Delivery</option>
+              </select>
+           </div>
+           <div class="form-group" id="address-group" style="display:none;">
+              <label>Delivery Address</label>
+              <textarea id="cust-address" class="form-control" placeholder="Enter full address..."></textarea>
+           </div>
+           <div style="display:flex; gap:10px; margin-top:2rem;">
+             <button id="back-to-cart-btn" class="btn btn-outline-light" style="flex:1; color:var(--co-primary); border-color:#ccc;">Back</button>
+             <button id="checkout-payment-btn" class="btn btn-primary" style="flex:2;">Proceed to Payment</button>
+           </div>
+        </div>
+
+        <!-- View 3: Payment Mock -->
+        <div id="cart-view-payment" class="cart-view" style="display:none; padding:1.5rem; flex:1; overflow-y:auto;">
+           <h4 style="margin-bottom:1rem; color:var(--co-primary)">Payment Details</h4>
+           <div class="form-group">
+              <label>Card Number (Mock)</label>
+              <input type="text" class="form-control" placeholder="4111 2222 3333 4444" value="4111 2222 3333 4444">
+           </div>
+           <div style="display:flex; gap:10px;">
+             <div class="form-group" style="flex:1;">
+                <label>Expiry Date</label>
+                <input type="text" class="form-control" placeholder="MM/YY" value="12/28">
+             </div>
+             <div class="form-group" style="flex:1;">
+                <label>CVV</label>
+                <input type="text" class="form-control" placeholder="123" value="123">
+             </div>
+           </div>
+           <div style="display:flex; gap:10px; margin-top:2rem;">
+             <button id="back-to-details-btn" class="btn btn-outline-light" style="flex:1; color:var(--co-primary); border-color:#ccc;">Back</button>
+             <button id="place-final-order-btn" class="btn btn-primary" style="flex:2;">Pay ₹<span id="final-pay-amount">0</span></button>
+           </div>
+        </div>
+
+        <!-- View 4: Success Screen -->
+        <div id="cart-view-success" class="cart-view text-center" style="display:none; padding:3rem 1.5rem; flex:1;">
+           <div style="font-size:4rem; margin-bottom:1rem;">🎉</div>
+           <h2 style="color:var(--co-primary); margin-bottom:1rem;">Order Placed!</h2>
+           <p style="margin-bottom:0.5rem; font-size:1.1rem;">Your Order ID is: <strong id="success-order-id" style="color:var(--co-accent)">#000</strong></p>
+           <p style="color:#666; margin-bottom:2rem;">Estimated prep time: <strong style="color:var(--co-accent)">20-25 mins</strong></p>
+           <button id="success-close-btn" class="btn btn-primary" style="width:100%">Continue Browsing</button>
+        </div>
+    </div>
+    
+    <!-- Tracking Modal -->
+    <div id="tracking-modal" class="tracking-modal">
+      <div class="tracking-box">
+        <button id="close-tracking" class="close-tracking">&times;</button>
+        <h3 style="color:var(--co-primary); margin-bottom:1rem; font-size:1.5rem;">Track Your Order</h3>
+        
+        <div id="tracking-input-view">
+          <p style="margin-bottom:1rem; color:#555;">Enter your Order ID to track its live status.</p>
+          <div class="form-group">
+            <input type="text" id="track-order-id" class="form-control" placeholder="e.g. A1B2C3">
+          </div>
+          <button id="submit-track-btn" class="btn btn-primary" style="width:100%;">Track Order</button>
+          <div id="track-error" style="color:red; margin-top:10px; display:none;">Order not found.</div>
+        </div>
+
+        <div id="tracking-status-view" style="display:none;">
+          <h4 style="color:var(--co-accent);">Order <span id="display-track-id"></span></h4>
+          <div class="timeline">
+            <div id="step-confirmed" class="timeline-step">
+              <div class="timeline-dot">✓</div>
+              <div style="font-size:0.8rem; font-weight:bold;">Pending</div>
+            </div>
+            <div id="step-preparing" class="timeline-step">
+              <div class="timeline-dot">🍳</div>
+              <div style="font-size:0.8rem; font-weight:bold;">Preparing</div>
+            </div>
+            <div id="step-delivery" class="timeline-step">
+              <div class="timeline-dot">🛵</div>
+              <div style="font-size:0.8rem; font-weight:bold;">On the way</div>
+            </div>
+            <div id="step-completed" class="timeline-step">
+              <div class="timeline-dot">🎉</div>
+              <div style="font-size:0.8rem; font-weight:bold;">Arrived</div>
+            </div>
+          </div>
+
+          <div id="driver-details-container" style="display:none;">
+            <div class="driver-card">
+              <div class="driver-avatar">
+                <img src="https://ui-avatars.com/api/?name=Raju&background=random&size=60" id="driver-avatar-img" alt="Driver">
+              </div>
+              <div class="driver-info">
+                <h4 id="driver-name-text">Assigned Driver</h4>
+                <p style="font-size:0.85rem; color:#666;">Phone: <span id="driver-phone-text">N/A</span></p>
+                <p style="font-size:0.85rem; color:#666;">Vehicle: <span id="driver-vehicle-text">N/A</span></p>
+              </div>
+            </div>
+            <div class="simulated-map">
+              <div id="tracking-map"></div>
+            </div>
+          </div>
+          <button id="back-to-track-input" class="btn btn-outline-light" style="width:100%; margin-top:2rem; color:#444; border-color:#ccc;">Track Another Order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Floating Button -->
+    <button id="cart-btn" class="cart-btn">
+      🛒 <span id="cart-count">0</span>
+    </button>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

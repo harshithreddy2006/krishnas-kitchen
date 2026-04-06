@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Display System | Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1a1a1a;
+      --surface: #2d2d2d;
+      --text: #ffffff;
+      --text-muted: #aaaaaa;
+      --pending: #ff4757;
+      --preparing: #ffa502;
+      --completed: #2ed573;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background-color: #000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #333;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .status-badge {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .board {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+      padding: 2rem;
+      flex: 1;
+      overflow: hidden;
+    }
+    .column {
+      background-color: var(--surface);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+    .column-header {
+      padding: 1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #111;
+      display: flex;
+      justify-content: space-between;
+    }
+    .column-body {
+      padding: 1rem;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .col-pending .column-header { border-top: 4px solid var(--pending); }
+    .col-preparing .column-header { border-top: 4px solid var(--preparing); }
+    .col-completed .column-header { border-top: 4px solid var(--completed); }
+    
+    .order-card {
+      background-color: #3d3d3d;
+      padding: 1rem;
+      border-radius: 6px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      animation: slideIn 0.3s ease;
+      position: relative;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+    .order-id { font-weight: bold; font-size: 1.2rem; }
+    .order-type { font-size: 0.8rem; padding: 2px 6px; border-radius: 4px; background:#555; }
+    .order-items {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #555;
+      font-size: 0.95rem;
+    }
+    .order-item { display: flex; justify-content: space-between; margin-bottom: 0.3rem;}
+    .order-actions { margin-top: 1.5rem; display: flex; justify-content: flex-end;}
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn-pending { background-color: var(--preparing); color: #000; }
+    .btn-preparing { background-color: var(--completed); color: #000; }
+    
+    .new-order-flash {
+      animation: flashWarning 1s infinite alternate;
+    }
+    @keyframes flashWarning {
+      from { box-shadow: 0 0 10px var(--pending); }
+      to { box-shadow: 0 0 25px var(--pending), inset 0 0 10px var(--pending); }
+    }
+    /* Login Overlay */
+    #login-overlay {
+      position: fixed; inset: 0; background: #111; z-index: 1000;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .login-box {
+      background: #2d2d2d; padding: 2rem; border-radius: 8px; width: 300px; text-align: center;
+    }
+    .login-box input { width: 90%; padding: 10px; margin-bottom: 1rem; border-radius:4px; border:none; }
+    .login-box button { width: 100%; padding: 10px; background: var(--completed); border:none; cursor:pointer; font-weight:bold;}
+  </style>
+</head>
+<body>
+
+  <!-- Login Gate -->
+  <div id="login-overlay">
+    <div class="login-box">
+      <h2 style="margin-top:0;">Kitchen Access</h2>
+      <input type="password" id="admin-pwd" placeholder="Enter password...">
+      <button onclick="attemptLogin()">Login</button>
+      <div id="login-error" style="color:#ff4757; margin-top:10px; font-size:0.9rem; display:none;">Incorrect Password</div>
+    </div>
+  </div>
+
+  <header>
+    <div style="display:flex; align-items:center; gap:20px;">
+      <h1>Krishna's Kitchen | Admin</h1>
+      <div style="display:flex; gap:10px;">
+        <button id="nav-orders" class="btn" style="background:#555; padding:6px 12px;">Live Orders</button>
+        <button id="nav-inventory" class="btn" style="background:#333; padding:6px 12px;">Inventory</button>
+      </div>
+    </div>
+    <div class="status-badge" id="sync-status">Live Syncing... 🟢</div>
+  </header>
+
+  <div class="board">
+    <!-- PENDING COLUMN -->
+    <div class="column col-pending">
+      <div class="column-header">
+        <span>Incoming / Pending</span>
+        <span id="count-pending">0</span>
+      </div>
+      <div class="column-body" id="list-pending"></div>
+    </div>
+
+    <!-- PREPARING COLUMN -->
+    <div class="column col-preparing">
+      <div class="column-header">
+        <span>Cooking / Preparing</span>
+        <span id="count-preparing">0</span>
+      </div>
+      <div class="column-body" id="list-preparing"></div>
+    </div>
+
+    <!-- COMPLETED COLUMN -->
+    <div class="column col-completed">
+      <div class="column-header">
+        <span>Ready / Out / Completed</span>
+        <span id="count-completed">0</span>
+      </div>
+      <div class="column-body" id="list-completed"></div>
+    </div>
+  </div>
+
+  <!-- INVENTORY VIEW -->
+  <div id="inventory-view" style="display:none; padding:2rem; flex:1; overflow-y:auto;">
+    <h2 style="margin-top:0;">Menu Inventory Management</h2>
+    <div id="inventory-list" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(350px, 1fr)); gap:1rem; margin-top:2rem;"></div>
+  </div>
+
+  <script>
+    // In production, the backend and frontend are served from the same domain
+    const backendUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' && window.location.port === '5174' 
+                       ? 'http://localhost:3000/api' : '/api';
+    
+    let knownOrders = new Set();
+    let authToken = '';
+
+    function attemptLogin() {
+      const pwd = document.getElementById('admin-pwd').value;
+      if(pwd === 'krishna2026') {
+        authToken = pwd;
+        document.getElementById('login-overlay').style.display = 'none';
+        fetchOrders();
+        setInterval(fetchOrders, 3000); // Start polling only after login
+      } else {
+        document.getElementById('login-error').style.display = 'block';
+      }
+    }
+    
+    async function fetchOrders() {
+      if(!authToken) return;
+      try {
+        const response = await fetch(`${backendUrl}/admin/orders`, {
+          headers: { 'Authorization': authToken }
+        });
+        if(response.status === 401) throw new Error("Unauthorized");
+        if(!response.ok) throw new Error("Failed fetch");
+        const orders = await response.json();
+        renderBoard(orders);
+      } catch (err) {
+        document.getElementById('sync-status').textContent = 'Disconnected 🔴';
+        document.getElementById('sync-status').style.color = '#ff4757';
+      }
+    }
+
+    async function updateStatus(id, newStatus) {
+      let payload = { status: newStatus };
+      if (newStatus === 'Out for Delivery') {
+         payload.deliveryBoyName = 'Raju';
+         payload.deliveryBoyPhone = '+91 9999999999';
+         payload.vehicleId = 'AP 07 XY 1234';
+      }
+      try {
+        await fetch(`${backendUrl}/admin/orders/${id}`, {
+          method: 'PATCH',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': authToken
+          },
+          body: JSON.stringify(payload)
+        });
+        fetchOrders(); // refresh
+      } catch (err) {
+        alert("Failed to update status.");
+      }
+    }
+
+    function renderBoard(orders) {
+      document.getElementById('sync-status').textContent = 'Live Syncing... 🟢';
+      document.getElementById('sync-status').style.color = '#aaaaaa';
+      
+      const pending = orders.filter(o => o.status === 'Confirmed' || o.status === 'Pending');
+      const preparing = orders.filter(o => o.status === 'Preparing');
+      const completed = orders.filter(o => o.status === 'Completed' || o.status === 'Out for Delivery');
+
+      document.getElementById('count-pending').textContent = pending.length;
+      document.getElementById('count-preparing').textContent = preparing.length;
+      document.getElementById('count-completed').textContent = completed.length;
+
+      document.getElementById('list-pending').innerHTML = pending.map(o => createCard(o, 'pending')).join('');
+      document.getElementById('list-preparing').innerHTML = preparing.map(o => createCard(o, 'preparing')).join('');
+      document.getElementById('list-completed').innerHTML = completed.map(o => createCard(o, 'completed')).join('');
+
+      pending.forEach(o => {
+        if(!knownOrders.has(o.id)) {
+          knownOrders.add(o.id);
+        }
+      });
+    }
+
+    function createCard(order, colType) {
+      let isNew = colType === 'pending' && !knownOrders.has(order.id);
+      
+      let actionBtn = '';
+      if(colType === 'pending') {
+        actionBtn = `<button class="btn btn-pending" onclick="updateStatus(${order.id}, 'Preparing')">Start Cooking</button>`;
+      } else if (colType === 'preparing') {
+        if(order.orderType === 'delivery') {
+          actionBtn = `<button class="btn btn-preparing" onclick="updateStatus(${order.id}, 'Out for Delivery')">Send Delivery</button>`;
+        } else {
+          actionBtn = `<button class="btn btn-preparing" onclick="updateStatus(${order.id}, 'Completed')">Mark Ready</button>`;
+        }
+      } else if (colType === 'completed' && order.status === 'Out for Delivery') {
+        actionBtn = `<button class="btn" style="background:#555; color:#fff;" onclick="updateStatus(${order.id}, 'Completed')">Driver Completed</button>`;
+      }
+
+      let addressHTML = '';
+      if (order.orderType === 'delivery') {
+         addressHTML = `<div style="font-size:0.8rem; color:#aaa; margin-top:5px; border-left:2px solid var(--preparing); padding-left:5px;">Delivery: ${order.address}</div>`;
+      }
+
+      // Safe parse items if stored as JSON string from DB
+      let itemsList = order.items;
+      if (typeof itemsList === 'string') {
+        try { itemsList = JSON.parse(itemsList); } catch(e) { itemsList = []; }
+      }
+
+      return `
+        <div class="order-card ${isNew ? 'new-order-flash' : ''}">
+          <div class="order-header">
+            <span class="order-id">#${order.orderId || order.id}</span>
+            <span class="order-type" style="background:${order.orderType==='delivery'?'#3742fa':''}">
+               ${order.orderType ? order.orderType.toUpperCase() : 'PICK-UP'}
+            </span>
+          </div>
+          <div style="font-size:0.9rem; color:#ccc;">${order.customerName} - ${order.phone || ''}</div>
+          ${addressHTML}
+          
+          <div class="order-items">
+            ${itemsList.map(i => `
+              <div class="order-item">
+                <span>${i.qty}x ${i.name}</span>
+              </div>
+            `).join('')}
+          </div>
+          
+          <div class="order-actions">
+            ${actionBtn}
+          </div>
+        </div>
+      `;
+    }
+
+    // Inventory View Logic
+    async function fetchInventory() {
+      if(!authToken) return;
+      try {
+        const res = await fetch(`${backendUrl}/menu`);
+        const items = await res.json();
+        renderInventory(items);
+      } catch(err) {
+        console.error(err);
+      }
+    }
+
+    function renderInventory(items) {
+      const list = document.getElementById('inventory-list');
+      list.innerHTML = items.map(item => `
+        <div style="background:#3d3d3d; padding:1.5rem; border-radius:6px; display:flex; justify-content:space-between; align-items:center; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+          <div>
+            <h3 style="margin:0 0 5px 0;">${item.name}</h3>
+            <p style="color:#aaa; font-weight:bold; margin:0;">₹${item.price}</p>
+          </div>
+          <button class="btn" style="background:${item.is_available ? '#2ed573' : '#ff4757'}; color:#000;" 
+            onclick="toggleAvailability(${item.id}, ${!item.is_available})">
+            ${item.is_available ? 'Available' : 'Out of Stock'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function toggleAvailability(id, newStatus) {
+      try {
+        await fetch(`${backendUrl}/admin/menu/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'Authorization': authToken },
+          body: JSON.stringify({ is_available: newStatus })
+        });
+        fetchInventory();
+      } catch(e) {
+        alert("Failed to update inventory.");
+      }
+    }
+
+    document.getElementById('nav-orders').onclick = () => {
+      document.getElementById('nav-orders').style.background = '#555';
+      document.getElementById('nav-inventory').style.background = '#333';
+      document.querySelector('.board').style.display = 'grid';
+      document.getElementById('inventory-view').style.display = 'none';
+    };
+    document.getElementById('nav-inventory').onclick = () => {
+      document.getElementById('nav-inventory').style.background = '#555';
+      document.getElementById('nav-orders').style.background = '#333';
+      document.querySelector('.board').style.display = 'none';
+      document.getElementById('inventory-view').style.display = 'block';
+      fetchInventory();
+    };
+  </script>
+</body>
+</html>
